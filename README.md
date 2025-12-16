@@ -10,7 +10,7 @@ This project implements a **Scalable, Event-Driven Data Pipeline** designed to h
 * **Orchestration:** Fully containerized and deployed on **Kubernetes (Minikube)**.
 
 ## 🛠 Tech Stack
-* **Language:** Python 3.9
+* **Language:** Python 3.11.9
 * **API Framework:** FastAPI
 * **Infrastructure:** AWS S3 & SQS (Simulated via LocalStack)
 * **Caching:** Redis
