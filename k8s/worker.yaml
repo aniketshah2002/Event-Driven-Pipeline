@@ -1,0 +1,27 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: worker
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: worker
+  template:
+    metadata:
+      labels:
+        app: worker
+    spec:
+      containers:
+      - name: worker
+        image: remote-ward-worker:latest
+        imagePullPolicy: Never
+        env:
+        - name: LOCALSTACK_ENDPOINT
+          value: "http://localstack:4566"
+        - name: REDIS_HOST
+          value: "redis"
+        - name: AWS_ACCESS_KEY_ID
+          value: "test"
+        - name: AWS_SECRET_ACCESS_KEY
+          value: "test"

@@ -1,0 +1,12 @@
+# Python junk
+__pycache__/
+*.py[cod]
+*$py.class
+venv/
+.env
+
+# Mac system junk
+.DS_Store
+
+# Docker/K8s junk
+.pytest_cache/

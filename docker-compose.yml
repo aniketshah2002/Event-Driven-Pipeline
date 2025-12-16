@@ -1,0 +1,48 @@
+version: '3.8'
+
+services:
+  # 1. Fake AWS
+  localstack:
+    container_name: localstack_main
+    image: localstack/localstack:latest
+    ports:
+      - "4566:4566"
+    environment:
+      - SERVICES=s3,sqs
+      - DEBUG=1
+      - AWS_DEFAULT_REGION=us-east-1
+    volumes:
+      - "./init-aws.sh:/etc/localstack/init/ready.d/init-aws.sh"
+
+  # 2. Redis Cache
+  redis:
+    container_name: redis_main
+    image: redis:alpine
+    ports:
+      - "6379:6379"
+
+  # 3. YOUR API
+  api:
+    build: ./api  # Builds from the Dockerfile in /api folder
+    ports:
+      - "8000:8000"
+    environment:
+      # CRITICAL: Inside Docker, we talk to other containers by their service name
+      - LOCALSTACK_ENDPOINT=http://localstack:4566
+      - AWS_ACCESS_KEY_ID=test
+      - AWS_SECRET_ACCESS_KEY=test
+    depends_on:
+      - localstack
+      - redis
+
+  # 4. YOUR WORKER
+  worker:
+    build: ./worker # Builds from the Dockerfile in /worker folder
+    environment:
+      - LOCALSTACK_ENDPOINT=http://localstack:4566
+      - REDIS_HOST=redis  # "redis" matches the service name above
+      - AWS_ACCESS_KEY_ID=test
+      - AWS_SECRET_ACCESS_KEY=test
+    depends_on:
+      - localstack
+      - redis
